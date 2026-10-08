@@ -1,4 +1,4 @@
-## Interface: 120007, 120100
+## Interface: 120105, 120100
 ## Title: Angleur_NicheOptions
 ## Notes: Niche functionality plugin for Angleur. 
 ## Version: Angleur_NicheOptions @project-version@
