@@ -59,6 +59,7 @@
         "Angleur_PoolDelayer",
         "angleurDelayers",
         "Angleur_BetaPrint",
-        "DISABLE"
+        "DISABLE",
+        "Angleur_SharePrivateRegistryWithPlugins"
     ]
 }
