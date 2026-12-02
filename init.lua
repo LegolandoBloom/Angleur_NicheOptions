@@ -91,7 +91,9 @@ AngleurNicheOptions_TempCVarHandler:Init()
 local function _handlePR(pr)
     -- If Angleur is put to sleep with the Tuskarr Spear NicheOption checked ON, forcibly UNEQUIP the Spear
     AngleurNicheOptions_RegisterGeneralCallbacks(pr)
-    AngleurNicheOptions_RegisterSpearCallbacks(pr)
+    if angNiche.gameVersion == 2 then
+        AngleurNicheOptions_RegisterSpearCallbacks(pr)
+    end
 end
 
 function AngleurNicheOptions_EventLoader(self, event, unit, ...)
