@@ -88,10 +88,17 @@ AngleurNicheOptions_TempCVarHandler = CreateFrame("Frame", "Example_CVarHandler"
 AngleurNicheOptions_TempCVarHandler.tempCVarsTable = AngleurNicheOptions_TempCVars
 AngleurNicheOptions_TempCVarHandler:Init()
 
+local function _handlePR(pr)
+    -- If Angleur is put to sleep with the Tuskarr Spear NicheOption checked ON, forcibly UNEQUIP the Spear
+    AngleurNicheOptions_RegisterGeneralCallbacks(pr)
+    AngleurNicheOptions_RegisterSpearCallbacks(pr)
+end
+
 function AngleurNicheOptions_EventLoader(self, event, unit, ...)
     local arg4, arg5 = ...
     if event == "ADDON_LOADED" and unit == "Angleur_NicheOptions" then
         angNiche.pr = Angleur_SharePrivateRegistryWithPlugins()
+        _handlePR(angNiche.pr)
         AngleurNicheOptions_SavedVariables()
         AngleurNicheOptions_SetupUI(self)
     elseif event == "PLAYER_ENTERING_WORLD" then

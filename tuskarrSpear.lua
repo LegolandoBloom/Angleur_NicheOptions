@@ -2,7 +2,6 @@
 
 -- 'angNiche' is the NicheOptions namespace
 local addonName, angNiche = ...
-local pr = angNiche.pr
 
 -- 88535 --> Sharpened Tuskarr Spear itemID
 
@@ -152,10 +151,11 @@ function AngleurNicheOptions_JuggleSpear(forceUnequip)
     end
 end
 
--- If Angleur is put to sleep with the Tuskarr Spear NicheOption checked ON, forcibly UNEQUIP the Spear
-pr:RegisterCallback("Angleur_Sleep", function()
-    if angNiche.gameVersion == 2 and AngleurNicheOptions_UI.checkboxes[1].tuskarrSpear then
-        AngleurNicheOptions_JuggleSpear(true)
-    end
-end)
+function AngleurNicheOptions_RegisterSpearCallbacks(pr) 
+    pr:RegisterCallback("Angleur_Sleep", function()
+        if angNiche.gameVersion == 2 and AngleurNicheOptions_UI.checkboxes[1].tuskarrSpear then
+            AngleurNicheOptions_JuggleSpear(true)
+        end
+    end)
+end
 
