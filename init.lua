@@ -3,6 +3,9 @@ local T = AngleurNicheOptions_Translate
 -- 'angNiche' is the NicheOptions namespace
 local addonName, angNiche = ...
 
+-- Angleur_Niche_Recently_Updated -> Global to check whether user has the new Niche Options, if not ask them to update
+Angleur_Niche_Recently_Updated = true
+
 AngleurNicheOptions_Config = {
 
 }
